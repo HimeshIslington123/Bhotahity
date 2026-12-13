@@ -1,26 +1,90 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   VIVA DESIGN SYSTEM
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --viva-primary: #064333;
+  --viva-dark: #033528;
+  --viva-background: #F7F6F2;
+  --viva-white: #FFFFFF;
+  --viva-text: #202923;
+  --viva-muted: #777D76;
+  --viva-soft-green: #E5EDE3;
+  --viva-border: #E8E8E2;
+  --viva-sale: #E98282;
+  --viva-cream: #F1EBDC;
+
+  /* Typography */
+  --font-display: var(--font-playfair);
+  --font-main: var(--font-dm-sans);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--viva-background);
+  color: var(--viva-text);
+  font-family: var(--font-main), sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+h1,
+h2,
+h3,
+h4,
+.viva-heading {
+  font-family: var(--font-display), serif;
+}
+
+.viva-heading {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.viva-container {
+  width: min(100% - 48px, 1500px);
+  margin-inline: auto;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .viva-container {
+    width: min(100% - 28px, 1500px);
+  }
 }
