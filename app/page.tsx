@@ -8,9 +8,9 @@ import Newsletter from "@/components/home/Newsletter";
 import BenefitsSection from "@/components/home/BenefitsSection";
 
 export const metadata = {
-  title: "VIVA – Discover Products You'll Love",
+  title: "Bhotahiti | Nepal's First Online Wholesale Bazar",
   description:
-    "Shop electronics, fashion, beauty, home and lifestyle products at VIVA. Discover new arrivals, great deals and quality products.",
+    "Shop wholesale products directly from factories and importers across Nepal. Explore over 100,000 products with fast delivery at Bhotahiti.",
 };
 
 export default function HomePage() {
