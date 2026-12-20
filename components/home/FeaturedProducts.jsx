@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { products } from "@/data/products";
-import ProductCard from "./ProductCard";
+import ProductCard from "@/components/product/ProductCard";
 
 export default function FeaturedProducts() {
   return (

@@ -1,7 +1,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import ProductActions, { AddToCartButton } from "./ProductActions";
+
+import ProductActions from "./ProductActions";
+import AddToCartButton from "./AddToCartButton";
 
 export default function ProductCard({ product }) {
   return (
@@ -10,7 +12,10 @@ export default function ProductCard({ product }) {
       {/* Product Image */}
       <div className="relative aspect-[4/4.2] overflow-hidden bg-[#F0EFE9]">
 
-        <Link href={`/product/${product.slug}`} className="block h-full">
+        <Link
+          href={`/product/${product.slug}`}
+          className="block h-full"
+        >
           <Image
             src={product.image}
             alt={product.name}
@@ -20,13 +25,14 @@ export default function ProductCard({ product }) {
           />
         </Link>
 
-        {product.discount > 0 && (
+        {/* Discount */}
+        {Number(product.discount) > 0 && (
           <span className="absolute left-3 top-3 rounded bg-[#FCE6E3] px-2 py-1 text-[10px] font-bold text-[#D45E5E]">
             -{product.discount}%
           </span>
         )}
 
-        {/* Wishlist */}
+        {/* Wishlist Heart */}
         <ProductActions product={product} />
 
         {/* Quick View */}
@@ -41,7 +47,7 @@ export default function ProductCard({ product }) {
 
       </div>
 
-      {/* Product Details */}
+      {/* Product Information */}
       <div className="p-3 sm:p-4">
 
         <p className="text-[9px] font-medium tracking-widest text-[#8B918A]">
@@ -72,7 +78,7 @@ export default function ProductCard({ product }) {
             Rs. {Number(product.price).toLocaleString()}
           </span>
 
-          {product.originalPrice > product.price && (
+          {Number(product.originalPrice) > Number(product.price) && (
             <span className="text-[10px] text-gray-400 line-through">
               Rs. {Number(product.originalPrice).toLocaleString()}
             </span>
@@ -80,7 +86,7 @@ export default function ProductCard({ product }) {
 
         </div>
 
-        {/* Stock */}
+        {/* Add to Cart */}
         <div className="mt-3">
           <AddToCartButton
             product={product}

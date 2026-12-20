@@ -3,74 +3,57 @@
 
 import { useState } from "react";
 import { ShoppingBag, Check } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 export default function AddToCartButton({
   product,
   quantity = 1,
 }) {
-  const [added, setAdded] = useState(false);
+  const { addToCart } = useCart();
 
-  const handleAddToCart = () => {
-    if (!product?.id || !product?.slug) {
-      console.error("Invalid product:", product);
+  const [added, setAdded] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const handleAdd = () => {
+    const result = addToCart(product, quantity);
+
+    if (!result.success) {
+      setMessage(result.message);
       return;
     }
 
-    try {
-      const cart = JSON.parse(
-        localStorage.getItem("viva-cart") || "[]"
-      );
+    setMessage("");
+    setAdded(true);
 
-      const existingIndex = cart.findIndex(
-        (item) => item?.id === product.id
-      );
-
-      if (existingIndex !== -1) {
-        cart[existingIndex].quantity =
-          (cart[existingIndex].quantity || 0) + quantity;
-      } else {
-        cart.push({
-          ...product,
-          quantity,
-        });
-      }
-
-      localStorage.setItem(
-        "viva-cart",
-        JSON.stringify(cart)
-      );
-
-      window.dispatchEvent(new Event("cart-updated"));
-
-      setAdded(true);
-
-      setTimeout(() => {
-        setAdded(false);
-      }, 2000);
-
-    } catch (error) {
-      console.error("Unable to add product to cart:", error);
-    }
+    setTimeout(() => setAdded(false), 2000);
   };
 
   return (
-    <button
-      type="button"
-      onClick={handleAddToCart}
-      disabled={!product?.id || product.stock <= 0}
-      className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#064333] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#033528] disabled:cursor-not-allowed disabled:opacity-50"
-    >
-      {added ? (
-        <Check size={18} />
-      ) : (
-        <ShoppingBag size={18} />
-      )}
+    <div className="w-full">
+      <button
+        type="button"
+        onClick={handleAdd}
+        disabled={!product?.id || Number(product.stock) <= 0}
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#064333] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#033528] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {added ? (
+          <Check size={18} />
+        ) : (
+          <ShoppingBag size={18} />
+        )}
 
-      {product?.stock <= 0
-        ? "Out of Stock"
-        : added
-          ? "Added to Cart"
-          : "Add to Cart"}
-    </button>
+        {Number(product.stock) <= 0
+          ? "Out of Stock"
+          : added
+            ? "Added to Cart"
+            : "Add to Cart"}
+      </button>
+
+      {message && (
+        <p className="mt-2 text-xs text-red-500">
+          {message}
+        </p>
+      )}
+    </div>
   );
 }

@@ -17,7 +17,6 @@ export default async function ProductPageContent({ params }) {
 
   return (
     <main className="min-h-screen bg-[#F7F6F2]">
-
       <div className="viva-container py-8">
 
         {/* Breadcrumb */}
@@ -85,11 +84,10 @@ export default async function ProductPageContent({ params }) {
               {product.description}
             </p>
 
-            {/* Quantity, Cart and Wishlist */}
+            {/* Quantity and Add to Cart */}
             <ProductDetailsClient product={product} />
 
           </div>
-
         </div>
 
         {/* Product Details */}
@@ -109,7 +107,10 @@ export default async function ProductPageContent({ params }) {
 
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {(product.features || []).map((feature) => (
-              <li key={feature} className="text-sm text-gray-600">
+              <li
+                key={feature}
+                className="text-sm text-gray-600"
+              >
                 ✓ {feature}
               </li>
             ))}

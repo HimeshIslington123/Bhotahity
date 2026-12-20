@@ -9,7 +9,8 @@ import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
+import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
@@ -40,13 +41,19 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${playfair.variable} ${dmSans.variable}`}>
-        <AnnouncementBar />
-        <Header />
-        <Navbar />
+        
+<CartProvider>
+  <WishlistProvider>
+    <AnnouncementBar />
+    <Header />
+    <Navbar />
 
-        {children}
+    {children}
 
-        <Footer />
+    <Footer />
+  </WishlistProvider>
+</CartProvider>
+
       </body>
     </html>
   );
