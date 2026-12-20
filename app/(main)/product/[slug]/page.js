@@ -1,8 +1,5 @@
 
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
-
-import { getProductBySlug } from "@/data/products";
 import ProductPageContent from "@/components/product/ProductPageContent";
 
 export default function ProductPage({ params }) {
